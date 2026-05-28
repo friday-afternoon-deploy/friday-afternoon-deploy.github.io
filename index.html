@@ -1950,10 +1950,23 @@
   // Set initial nav dot color for hero on load
   document.getElementById('navDots').style.color = 'var(--pink-text)';
 
-  // CV cards: scale on hover
+  // CV cards: scale on hover + paint on top via DOM order
+  // Debounce: mouseleave sets a 50ms timer; mouseenter cancels it.
+  // Spurious re-entries from the appendChild DOM move cancel the timer → no flicker.
+  // Genuine leaves let the timer fire → card pops back reliably.
   document.querySelectorAll('.cv-fo').forEach(fo => {
-    fo.addEventListener('mouseenter', () => fo.classList.add('cv-fo-active'));
-    fo.addEventListener('mouseleave', () => fo.classList.remove('cv-fo-active'));
+    const parent = fo.parentNode;
+    let leaveTimer = null;
+
+    fo.addEventListener('mouseenter', () => {
+      clearTimeout(leaveTimer);
+      fo.classList.add('cv-fo-active');
+      if (parent.lastElementChild !== fo) parent.appendChild(fo);
+    });
+
+    fo.addEventListener('mouseleave', () => {
+      leaveTimer = setTimeout(() => fo.classList.remove('cv-fo-active'), 50);
+    });
   });
 </script>
 
