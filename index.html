@@ -32,9 +32,9 @@
 
   :root {
     --pink-bg: #ffb5d1;
-    --pink-text: #0900ff;
+    --pink-text: #0049a5;
     --orange-bg: #fe007f;
-    --orange-text: #ccff0a;
+    --orange-text: #0049a5;
     --blue-bg: #0049a5;
     --blue-text: #fe4303;
     --yellow-bg: #ffbb7d;
@@ -471,6 +471,7 @@
   #certs .certs-wrapper {
     width: 100%;
     max-width: 1300px;
+    padding-right: 5vw;
   }
   #certs h2 {
     font-size: clamp(2.5rem, 6vw, 5rem);
@@ -580,6 +581,7 @@
   #portfolio .portfolio-wrapper {
     width: 100%;
     max-width: 1400px;
+    padding-right: 4.5vw;
   }
   #portfolio h2 {
     font-size: clamp(2.5rem, 6vw, 5rem);
@@ -610,8 +612,9 @@
   .project-item:last-child { border-bottom: 2px solid var(--yellow-text); }
   .project-item:hover {
     padding-left: 2rem;
+    padding-right: 1.5rem;
     background: var(--yellow-text);
-    color: var(--yellow-bg);
+    color: var(--pink-bg);
   }
   .project-item .project-num {
     font-family: 'Space Mono', monospace;
@@ -631,7 +634,7 @@
     font-family: 'Space Mono', monospace;
     transition: transform 0.3s ease;
   }
-  .project-item:hover .project-arrow { transform: translateX(8px); }
+  .project-item:hover .project-arrow { transform: translateX(8px); color: var(--pink-bg); }
   .repo-link {
     display: inline-flex;
     align-items: center;
@@ -937,8 +940,193 @@
     font-size: 0.9rem;
   }
 
+  /* ============ IT UI ELEMENTS ============ */
+  .net-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    color: var(--pink-text);
+    opacity: 0.52;
+  }
+  .net-deco-1 { top: 5vh; right: 9vw; animation: float 8s ease-in-out infinite; }
+  .net-deco-2 { bottom: 7vh; right: 11vw; animation: float 6s ease-in-out infinite reverse; }
+  .net-deco-3 { top: 18vh; left: 5vw; animation: drift 9s ease-in-out infinite; }
+
+  /* IoT animation — thanks page (ring topology: devices at corners, lines along edges) */
+  .iot-anim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.44;
+  }
+  @keyframes iot-led-blink {
+    0%, 80%, 100% { opacity: 1; }
+    40% { opacity: 0.08; }
+  }
+  .iot-cam-led  { animation: iot-led-blink 0.9s  ease-in-out infinite; }
+  .iot-plug-led { animation: iot-led-blink 2.5s  ease-in-out infinite 0.5s; }
+  @keyframes iot-bulb-flash {
+    0%, 65%, 100% { opacity: 0.04; }
+    70%, 78%      { opacity: 0.5; }
+  }
+  .iot-bulb-glow { animation: iot-bulb-flash 4.5s ease-in-out infinite 1s; }
+  @keyframes iot-mercury {
+    0%, 100% { transform: scaleY(0.25); }
+    50%      { transform: scaleY(1); }
+  }
+  .iot-mercury {
+    animation: iot-mercury 3.5s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+  @keyframes iot-iris {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.5); }
+  }
+  .iot-cam-iris {
+    animation: iot-iris 3s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes iot-bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+  .iot-bob-1 { animation: iot-bob 2.6s ease-in-out infinite; }
+  .iot-bob-2 { animation: iot-bob 3.1s ease-in-out infinite 0.6s; }
+  .iot-bob-3 { animation: iot-bob 2.9s ease-in-out infinite 1.2s; }
+  .iot-bob-4 { animation: iot-bob 2.4s ease-in-out infinite 0.9s; }
+  .iot-bob-5 { animation: iot-bob 3.3s ease-in-out infinite 0.2s; }
+  .iot-bob-6 { animation: iot-bob 2.8s ease-in-out infinite 1.4s; }
+  .iot-bob-7 { animation: iot-bob 3.1s ease-in-out infinite 0.8s; }
+  .iot-bob-8 { animation: iot-bob 2.6s ease-in-out infinite 1.8s; }
+
+  /* ============ CV FLIP CARDS (foreignObject) ============ */
+  .cv-fo-card {
+    width: 100%;
+    height: 100%;
+    perspective: 600px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .cv-fo-card:hover { transform: scale(2); }
+  .cv-cinner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .cv-fo-card.flipped .cv-cinner {
+    transform: rotateY(180deg);
+  }
+  .cv-cfront, .cv-cback {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--orange-bg);
+    border: 2px solid var(--orange-text);
+    padding: 11px 13px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cv-cback {
+    transform: rotateY(180deg);
+    background: var(--orange-text);
+    color: var(--orange-bg);
+  }
+  .cv-cdate {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    opacity: 0.75;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cv-ctitle {
+    font-family: 'Mamenchisa', 'Sao Torpes', 'Anton', sans-serif;
+    font-size: 19px;
+    text-transform: uppercase;
+    line-height: 1.1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .cv-crole {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .cv-cflip {
+    align-self: flex-end;
+    background: none;
+    border: 1.5px solid currentColor;
+    color: inherit;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    padding: 0;
+    line-height: 1;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cv-cfront .cv-cflip:hover { background: var(--orange-text); color: var(--orange-bg); }
+  .cv-cback  .cv-cflip:hover { background: var(--orange-bg);   color: var(--orange-text); }
+  .cv-clearn {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    flex: 1;
+    padding-bottom: 6px;
+  }
+
+  /* CV node icons — float animation, no hover scale */
+  .cv-node-g { cursor: pointer; }
+  .cv-node-icon {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: float 6s ease-in-out infinite;
+  }
+  .cv-node-g:nth-child(5)  .cv-node-icon { animation-duration: 7.5s; animation-delay: -1.3s; }
+  .cv-node-g:nth-child(7)  .cv-node-icon { animation-duration: 5.2s; animation-delay: -2.8s; }
+  .cv-node-g:nth-child(9)  .cv-node-icon { animation-duration: 8s;   animation-delay: -0.7s; }
+  .cv-node-g:nth-child(11) .cv-node-icon { animation-duration: 6.4s; animation-delay: -3.5s; }
+  .cv-node-g:nth-child(13) .cv-node-icon { animation-duration: 5.8s; animation-delay: -1.9s; }
+  .cv-node-g:nth-child(15) .cv-node-icon { animation-duration: 7.1s; animation-delay: -4.2s; }
+  .timeline { overflow: visible; }
+  /* Per-card scale origin to stay in-frame */
+  #cv-card-1 { transform-origin: left bottom; }
+  #cv-card-2 { transform-origin: left top; }
+  #cv-card-4 { transform-origin: left bottom; }
+  #cv-card-5 { transform-origin: center top; }
+  #cv-card-7 { transform-origin: right center; }
+  /* Certs ESP32 float */
+  .esp32-board { animation: float 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+  /* Certs: signal line decoration */
+  .certs-signal-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: calc(100% - 3.5vw);
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    color: var(--blue-text);
+    opacity: 0.38;
+    overflow: visible;
+  }
+
   /* ============ RESPONSIVE ============ */
   @media (max-width: 768px) {
+    .net-deco { display: none; }
     #hero .hero-grid { grid-template-columns: 1fr; gap: 2vh; }
     #hero .hero-photo { max-height: 35vh; aspect-ratio: 1; }
     #certs .cert-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
@@ -985,6 +1173,57 @@
       <a href="#" class="contact-btn" onclick="openContact(event)">Get in touch →</a>
     </div>
   </div>
+
+  <!-- IT decorations: antenna, microchip, satellite dish -->
+
+  <!-- Router (top right) -->
+  <svg class="net-deco net-deco-1" width="72" height="60" viewBox="0 0 72 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="22" y1="10" x2="15" y2="0"  stroke="currentColor" stroke-width="2"   stroke-linecap="round"/>
+    <line x1="50" y1="10" x2="57" y2="0"  stroke="currentColor" stroke-width="2"   stroke-linecap="round"/>
+    <path d="M 28 8 Q 36 1 44 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="6" y="10" width="60" height="26" rx="5" stroke="currentColor" stroke-width="2"/>
+    <circle cx="17" cy="23" r="3"   fill="currentColor"/>
+    <circle cx="26" cy="23" r="3"   fill="currentColor" opacity="0.45"/>
+    <circle cx="35" cy="23" r="3"   fill="currentColor" opacity="0.2"/>
+    <rect x="27" y="36" width="18" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="31" y1="36" x2="31" y2="47" stroke="currentColor" stroke-width="1"/>
+    <line x1="35" y1="36" x2="35" y2="47" stroke="currentColor" stroke-width="1"/>
+    <line x1="39" y1="36" x2="39" y2="47" stroke="currentColor" stroke-width="1"/>
+    <line x1="43" y1="36" x2="43" y2="47" stroke="currentColor" stroke-width="1"/>
+  </svg>
+
+  <!-- Microchip (bottom right) -->
+  <svg class="net-deco net-deco-2" width="74" height="74" viewBox="0 0 74 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="18" y="18" width="38" height="38" stroke="currentColor" stroke-width="2"/>
+    <rect x="26" y="26" width="22" height="22" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+    <circle cx="22" cy="22" r="2.5" fill="currentColor"/>
+    <line x1="26" y1="18" x2="26" y2="8"  stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="37" y1="18" x2="37" y2="8"  stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="48" y1="18" x2="48" y2="8"  stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="26" y1="56" x2="26" y2="66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="37" y1="56" x2="37" y2="66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="48" y1="56" x2="48" y2="66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="18" y1="26" x2="8"  y2="26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="18" y1="37" x2="8"  y2="37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="18" y1="48" x2="8"  y2="48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="56" y1="26" x2="66" y2="26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="56" y1="37" x2="66" y2="37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="56" y1="48" x2="66" y2="48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <!-- Antenna (upper left) -->
+  <svg class="net-deco net-deco-3" width="58" height="78" viewBox="0 0 58 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="29" cy="6" r="4" fill="currentColor"/>
+    <line x1="29" y1="6"  x2="29" y2="54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="15" y1="54" x2="43" y2="54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="22" y1="54" x2="22" y2="68" stroke="currentColor" stroke-width="2"   stroke-linecap="round"/>
+    <line x1="36" y1="54" x2="36" y2="68" stroke="currentColor" stroke-width="2"   stroke-linecap="round"/>
+    <line x1="16" y1="68" x2="42" y2="68" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 21 32 A 9 9 0 0 1 37 32"   stroke="currentColor" stroke-width="2"   stroke-linecap="round"/>
+    <path d="M 15 23 A 15 15 0 0 1 43 23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 8  13 A 22 22 0 0 1 50 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+  </svg>
+
   <span class="page-number">01 / 05</span>
 </section>
 
@@ -993,113 +1232,260 @@
 
   <div class="cv-wrapper">
     <h2>How I got here</h2>
-    <p class="cv-subtitle">// Hover the dots to read each chapter</p>
+    <p class="cv-subtitle">// Click ↻ on any card to learn more</p>
     <div class="timeline-container">
-      <svg class="timeline" viewBox="0 0 1700 820" preserveAspectRatio="xMidYMid meet" id="timelineSvg">
+      <svg class="timeline" viewBox="0 0 1700 800" preserveAspectRatio="xMidYMid meet" id="timelineSvg">
+        <defs>
+          <path id="cv-arc" d="M 160,490 Q 265,100 370,265 Q 485,580 600,440 Q 700,640 800,570 Q 905,60 1010,295 Q 1125,590 1240,465 Q 1365,200 1490,355"/>
+        </defs>
 
-        <!-- Continuous country band with | dividers between sections -->
-        <g class="cv-periods">
-          <!-- One continuous band from x=60 to x=1640 -->
-          <rect class="cv-period-band" x="60" y="690" width="1580" height="65" rx="3"/>
+        <!-- WiFi / signal arc path (faint) -->
+        <path d="M 160,490 Q 265,100 370,265 Q 485,580 600,440 Q 700,640 800,570 Q 905,60 1010,295 Q 1125,590 1240,465 Q 1365,200 1490,355"
+              fill="none" stroke="var(--pink-bg)" stroke-width="10" stroke-linecap="round" opacity="0.20"/>
 
-          <!-- Country labels (static, no hover) -->
-          <text class="cv-period-label" x="160" y="735" text-anchor="middle">Italy</text>
-          <text class="cv-period-label" x="370" y="735" text-anchor="middle">France</text>
-          <text class="cv-period-label" x="680" y="735" text-anchor="middle">Germany</text>
-          <text class="cv-period-label" x="1260" y="735" text-anchor="middle">France</text>
+        <!-- Secondary cross-connection signals (network feel) -->
+        <line x1="160" y1="490" x2="370" y2="265"  stroke="var(--pink-bg)" stroke-width="1" stroke-dasharray="4 9" opacity="0.1"/>
+        <line x1="600" y1="440" x2="800" y2="570"  stroke="var(--pink-bg)" stroke-width="1" stroke-dasharray="4 9" opacity="0.1"/>
+        <line x1="1010" y1="295" x2="1240" y2="465" stroke="var(--pink-bg)" stroke-width="1" stroke-dasharray="4 9" opacity="0.1"/>
 
-          <!-- | dividers between countries (Italy|France|Germany|France) -->
-          <line class="cv-period-divider" x1="260" y1="700" x2="260" y2="745"/>
-          <line class="cv-period-divider" x1="480" y1="700" x2="480" y2="745"/>
-          <line class="cv-period-divider" x1="880" y1="700" x2="880" y2="745"/>
-        </g>
+        <!-- Animated data packets traveling the arc -->
+        <circle r="7" fill="var(--pink-bg)" opacity="0.65">
+          <animateMotion dur="9s" repeatCount="indefinite" begin="0s"><mpath href="#cv-arc"/></animateMotion>
+        </circle>
+        <circle r="5" fill="var(--pink-bg)" opacity="0.35">
+          <animateMotion dur="9s" repeatCount="indefinite" begin="4.5s"><mpath href="#cv-arc"/></animateMotion>
+        </circle>
 
-        <!-- Curvy path through 7 dots -->
-        <path d="M 160 410 Q 265 250, 370 410 T 580 410 T 780 410 T 1010 410 T 1240 410 T 1490 410"
-              fill="none" stroke="var(--orange-text)" stroke-width="14" stroke-linecap="round"/>
-
-        <!-- Dot 1: High School Diploma (Italy) — label BELOW -->
-        <g class="cv-point">
-          <circle class="cv-dot" cx="160" cy="410" r="18" fill="var(--orange-text)"/>
-          <g class="cv-tooltip">
-            <rect class="cv-label-bg" x="30" y="470" width="260" height="170" rx="3"/>
-            <text class="cv-label" x="50" y="503">2015 — 2020</text>
-            <text class="cv-label-title" x="50" y="555">High School</text>
-            <text class="cv-label" x="50" y="595">Diploma</text>
+        <!-- ── N1: Laptop — High School, Italy (160,490) ── -->
+        <g transform="translate(160,490)" class="cv-node-g">
+          <g class="cv-node-icon">
+            <rect x="-18" y="-21" width="36" height="26" rx="2" stroke="var(--pink-bg)" stroke-width="2.5" fill="var(--orange-bg)"/>
+            <rect x="-21" y="5"   width="42" height="7"  rx="1" stroke="var(--pink-bg)" stroke-width="2"   fill="var(--orange-bg)"/>
+            <line x1="-12" y1="-16" x2="12" y2="-16" stroke="var(--pink-bg)" stroke-width="1" opacity="0.4"/>
+            <line x1="-12" y1="-10" x2="8"  y2="-10" stroke="var(--pink-bg)" stroke-width="1" opacity="0.4"/>
           </g>
         </g>
+        <foreignObject x="45" y="510" width="220" height="165" overflow="visible">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="cv-card-1" class="cv-fo-card">
+            <div class="cv-cinner">
+              <div class="cv-cfront">
+                <div class="cv-cdate">2015 — 2020</div>
+                <div class="cv-ctitle">High School</div>
+                <div class="cv-crole">Diploma · Italy</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-1')">↻</button>
+              </div>
+              <div class="cv-cback">
+                <div class="cv-clearn">Foundations in science, structured thinking, and multilingual education across the Italian system.</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-1')">↺</button>
+              </div>
+            </div>
+          </div>
+        </foreignObject>
 
-        <!-- Dot 2: Au Pair (France) — label ABOVE -->
-        <g class="cv-point">
-          <circle class="cv-dot" cx="370" cy="410" r="18" fill="var(--orange-text)"/>
-          <g class="cv-tooltip">
-            <rect class="cv-label-bg" x="240" y="50" width="260" height="170" rx="3"/>
-            <text class="cv-label" x="260" y="83">2020 — 2022</text>
-            <text class="cv-label-title" x="260" y="135">Au Pair</text>
-            <text class="cv-label" x="260" y="172">Learning</text>
-            <text class="cv-label" x="260" y="200">French</text>
+        <!-- ── N2: ESP32 — Au Pair, France (370,265) ── -->
+        <g transform="translate(370,265)" class="cv-node-g">
+          <g class="cv-node-icon">
+            <!-- WiFi module (WROOM) -->
+            <rect x="-13" y="-26" width="26" height="12" rx="1.5" stroke="var(--pink-bg)" stroke-width="2"/>
+            <!-- Antenna stub -->
+            <line x1="13" y1="-22" x2="22" y2="-22" stroke="var(--pink-bg)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="22" y1="-25" x2="22" y2="-19" stroke="var(--pink-bg)" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- PCB body -->
+            <rect x="-13" y="-14" width="26" height="32" rx="2" stroke="var(--pink-bg)" stroke-width="2.5" fill="var(--orange-bg)"/>
+            <!-- ESP32 chip -->
+            <rect x="-7" y="-7" width="14" height="14" rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <rect x="-4" y="-4" width="8" height="8" rx="0.5" stroke="var(--pink-bg)" stroke-width="1" opacity="0.4"/>
+            <!-- Left GPIO pins -->
+            <line x1="-13" y1="-4" x2="-21" y2="-4" stroke="var(--pink-bg)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="-13" y1="3"  x2="-21" y2="3"  stroke="var(--pink-bg)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="-13" y1="10" x2="-21" y2="10" stroke="var(--pink-bg)" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Right GPIO pins -->
+            <line x1="13"  y1="-4" x2="21"  y2="-4" stroke="var(--pink-bg)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="13"  y1="3"  x2="21"  y2="3"  stroke="var(--pink-bg)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="13"  y1="10" x2="21"  y2="10" stroke="var(--pink-bg)" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- USB at bottom -->
+            <rect x="-5" y="18" width="10" height="6" rx="1.5" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <!-- Blinking LED -->
+            <circle cx="-10" cy="-9" r="2" fill="var(--pink-bg)">
+              <animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/>
+            </circle>
           </g>
         </g>
+        <foreignObject x="105" y="31" width="215" height="165" overflow="visible">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="cv-card-2" class="cv-fo-card">
+            <div class="cv-cinner">
+              <div class="cv-cfront">
+                <div class="cv-cdate">2020 — 2022</div>
+                <div class="cv-ctitle">Au Pair</div>
+                <div class="cv-crole">Childcare &amp; French · France</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-2')">↻</button>
+              </div>
+              <div class="cv-cback">
+                <div class="cv-clearn">Full language immersion, cross-cultural adaptability, and learning to thrive independently abroad.</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-2')">↺</button>
+              </div>
+            </div>
+          </div>
+        </foreignObject>
 
-        <!-- Dot 3: Service Civique / Gap Year (Germany) — label BELOW -->
-        <g class="cv-point">
-          <circle class="cv-dot" cx="580" cy="410" r="18" fill="var(--orange-text)"/>
-          <g class="cv-tooltip">
-            <rect class="cv-label-bg" x="450" y="470" width="260" height="170" rx="3"/>
-            <text class="cv-label" x="470" y="503">2022 — 2023</text>
-            <text class="cv-label-title" x="470" y="555">Service</text>
-            <text class="cv-label-title" x="470" y="585">Civique</text>
-            <text class="cv-label" x="470" y="620">Environmental</text>
+        <!-- ── N3: Microchip — Service Civique, Germany (600,440) ── -->
+        <g transform="translate(600,440)" class="cv-node-g">
+          <g class="cv-node-icon">
+            <rect x="-13" y="-13" width="26" height="26" stroke="var(--pink-bg)" stroke-width="2.5" fill="var(--orange-bg)"/>
+            <rect x="-7"  y="-7"  width="14" height="14" stroke="var(--pink-bg)" stroke-width="1"   opacity="0.4"/>
+            <line x1="-6" y1="-13" x2="-6" y2="-20" stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="0"  y1="-13" x2="0"  y2="-20" stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="6"  y1="-13" x2="6"  y2="-20" stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="-6" y1="13"  x2="-6" y2="20"  stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="0"  y1="13"  x2="0"  y2="20"  stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="6"  y1="13"  x2="6"  y2="20"  stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="-13" y1="-6" x2="-20" y2="-6" stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="-13" y1="6"  x2="-20" y2="6"  stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="13"  y1="-6" x2="20"  y2="-6" stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="13"  y1="6"  x2="20"  y2="6"  stroke="var(--pink-bg)" stroke-width="2" stroke-linecap="round"/>
           </g>
         </g>
+        <foreignObject x="492" y="232" width="205" height="148" overflow="visible">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="cv-card-3" class="cv-fo-card">
+            <div class="cv-cinner">
+              <div class="cv-cfront">
+                <div class="cv-cdate">2022 — 2023</div>
+                <div class="cv-ctitle">Service Civique</div>
+                <div class="cv-crole">Environment · Germany</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-3')">↻</button>
+              </div>
+              <div class="cv-cback">
+                <div class="cv-clearn">Project coordination, civic institutions, and working inside large teams with real stakes.</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-3')">↺</button>
+              </div>
+            </div>
+          </div>
+        </foreignObject>
 
-        <!-- Dot 4: Law School (Germany) — label ABOVE -->
-        <g class="cv-point">
-          <circle class="cv-dot" cx="780" cy="410" r="18" fill="var(--orange-text)"/>
-          <g class="cv-tooltip">
-            <rect class="cv-label-bg" x="650" y="50" width="260" height="170" rx="3"/>
-            <text class="cv-label" x="670" y="83">2023 — 2024</text>
-            <text class="cv-label-title" x="670" y="135">Law School</text>
-            <text class="cv-label" x="670" y="172">First year</text>
+        <!-- ── N4: Managed Switch — Law School, Germany (800,570) ── -->
+        <g transform="translate(800,570)" class="cv-node-g">
+          <g class="cv-node-icon">
+            <rect x="-26" y="-10" width="52" height="20" rx="3" stroke="var(--pink-bg)" stroke-width="2.5" fill="var(--orange-bg)"/>
+            <rect x="-22" y="-7" width="7" height="8" rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <rect x="-13" y="-7" width="7" height="8" rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <rect x="-4"  y="-7" width="7" height="8" rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <rect x="5"   y="-7" width="7" height="8" rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <circle cx="-20" cy="7" r="2" fill="var(--pink-bg)"/>
+            <circle cx="-11" cy="7" r="2" fill="var(--pink-bg)" opacity="0.4"/>
+            <circle cx="-2"  cy="7" r="2" fill="var(--pink-bg)"/>
+            <circle cx="7"   cy="7" r="2" fill="var(--pink-bg)" opacity="0.7"/>
           </g>
         </g>
+        <foreignObject x="710" y="628" width="178" height="140" overflow="visible">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="cv-card-4" class="cv-fo-card">
+            <div class="cv-cinner">
+              <div class="cv-cfront">
+                <div class="cv-cdate">2023 — 2024</div>
+                <div class="cv-ctitle">Law School</div>
+                <div class="cv-crole">First Year · Germany</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-4')">↻</button>
+              </div>
+              <div class="cv-cback">
+                <div class="cv-clearn">Analytical rigor, dense rule-based systems, and understanding how institutions actually work.</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-4')">↺</button>
+              </div>
+            </div>
+          </div>
+        </foreignObject>
 
-        <!-- Dot 5: BTS (France) — label BELOW -->
-        <g class="cv-point">
-          <circle class="cv-dot" cx="1010" cy="410" r="18" fill="var(--orange-text)"/>
-          <g class="cv-tooltip">
-            <rect class="cv-label-bg" x="880" y="470" width="260" height="170" rx="3"/>
-            <text class="cv-label" x="900" y="503">2024 — 2025</text>
-            <text class="cv-label-title" x="900" y="555">BTS</text>
-            <text class="cv-label" x="900" y="595">IT diploma</text>
+        <!-- ── N5: Tablet — BTS, France (1010,295) ── -->
+        <g transform="translate(1010,295)" class="cv-node-g">
+          <g class="cv-node-icon">
+            <rect x="-13" y="-24" width="26" height="42" rx="3" stroke="var(--pink-bg)" stroke-width="2.5" fill="var(--orange-bg)"/>
+            <rect x="-9"  y="-20" width="18" height="30" rx="1" stroke="var(--pink-bg)" stroke-width="1" opacity="0.4"/>
+            <circle cx="0" cy="14" r="3" stroke="var(--pink-bg)" stroke-width="1.5"/>
           </g>
         </g>
+        <foreignObject x="902" y="30" width="215" height="160" overflow="visible">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="cv-card-5" class="cv-fo-card">
+            <div class="cv-cinner">
+              <div class="cv-cfront">
+                <div class="cv-cdate">2024 — 2025</div>
+                <div class="cv-ctitle">BTS IT</div>
+                <div class="cv-crole">Diploma · France</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-5')">↻</button>
+              </div>
+              <div class="cv-cback">
+                <div class="cv-clearn">Networking, sysadmin, web dev. Where design met infrastructure for the first time.</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-5')">↺</button>
+              </div>
+            </div>
+          </div>
+        </foreignObject>
 
-        <!-- Dot 6: Alternance (France) — label ABOVE -->
-        <g class="cv-point">
-          <circle class="cv-dot" cx="1240" cy="410" r="18" fill="var(--orange-text)"/>
-          <g class="cv-tooltip">
-            <rect class="cv-label-bg" x="1110" y="50" width="260" height="170" rx="3"/>
-            <text class="cv-label" x="1130" y="83">2025 — 2026</text>
-            <text class="cv-label-title" x="1130" y="135">Alternance</text>
-            <text class="cv-label" x="1130" y="172">Work-study</text>
+        <!-- ── N6: Server Rack — Alternance, France (1240,465) ── -->
+        <g transform="translate(1240,465)" class="cv-node-g">
+          <g class="cv-node-icon">
+            <rect x="-15" y="-26" width="30" height="52" rx="2" stroke="var(--pink-bg)" stroke-width="2.5" fill="var(--orange-bg)"/>
+            <rect x="-11" y="-22" width="22" height="9"  rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <rect x="-11" y="-9"  width="22" height="9"  rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <rect x="-11" y="4"   width="22" height="9"  rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <circle cx="7" cy="-18" r="2.5" fill="var(--pink-bg)"/>
+            <circle cx="7" cy="-5"  r="2.5" fill="var(--pink-bg)" opacity="0.45"/>
+            <circle cx="7" cy="8"   r="2.5" fill="var(--pink-bg)"/>
           </g>
         </g>
+        <foreignObject x="1135" y="531" width="210" height="158" overflow="visible">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="cv-card-6" class="cv-fo-card">
+            <div class="cv-cinner">
+              <div class="cv-cfront">
+                <div class="cv-cdate">2025 — 2026</div>
+                <div class="cv-ctitle">Alternance</div>
+                <div class="cv-crole">Work-Study · France</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-6')">↻</button>
+              </div>
+              <div class="cv-cback">
+                <div class="cv-clearn">Real production environments, client-facing projects, and how IT teams actually operate under pressure.</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-6')">↺</button>
+              </div>
+            </div>
+          </div>
+        </foreignObject>
 
-        <!-- Dot 7: BUT (France, current) — label BELOW -->
-        <g class="cv-point">
-          <circle class="cv-dot" cx="1490" cy="410" r="20" fill="var(--orange-text)" stroke="var(--orange-text)" stroke-width="3"/>
-          <circle cx="1490" cy="410" r="26" fill="none" stroke="var(--orange-text)" stroke-width="3" opacity="0.4">
-            <animate attributeName="r" from="20" to="38" dur="1.8s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" from="0.6" to="0" dur="1.8s" repeatCount="indefinite"/>
+        <!-- ── N7: WiFi AP — BUT current (1490,355) — pulse ── -->
+        <g transform="translate(1490,355)" class="cv-node-g">
+          <circle r="22" fill="none" stroke="var(--pink-bg)" stroke-width="2" opacity="0.4">
+            <animate attributeName="r"       from="22" to="44" dur="1.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.45" to="0" dur="1.8s" repeatCount="indefinite"/>
           </circle>
-          <g class="cv-tooltip">
-            <rect class="cv-label-bg" x="1360" y="470" width="260" height="170" rx="3"/>
-            <text class="cv-label" x="1380" y="503">2026 — NOW</text>
-            <text class="cv-label-title" x="1380" y="555">BUT</text>
-            <text class="cv-label" x="1380" y="595">Bachelor</text>
+          <g class="cv-node-icon">
+            <!-- Router body -->
+            <rect x="-20" y="-8" width="40" height="18" rx="3" stroke="var(--pink-bg)" stroke-width="2.5" fill="var(--orange-bg)"/>
+            <!-- Straight antenna -->
+            <line x1="12" y1="-8" x2="12" y2="-30" stroke="var(--pink-bg)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="12" cy="-32" r="2.5" fill="var(--pink-bg)"/>
+            <!-- RJ45 ports -->
+            <rect x="-16" y="-5" width="6" height="6" rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <rect x="-8"  y="-5" width="6" height="6" rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <rect x="0"   y="-5" width="6" height="6" rx="1" stroke="var(--pink-bg)" stroke-width="1.5"/>
+            <!-- LED indicators -->
+            <circle cx="-15" cy="7" r="2" fill="var(--pink-bg)"/>
+            <circle cx="-9"  cy="7" r="2" fill="var(--pink-bg)" opacity="0.45"/>
+            <circle cx="-3"  cy="7" r="2" fill="var(--pink-bg)"/>
           </g>
         </g>
+        <foreignObject x="1400" y="425" width="215" height="165" overflow="visible">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="cv-card-7" class="cv-fo-card">
+            <div class="cv-cinner">
+              <div class="cv-cfront">
+                <div class="cv-cdate">2026 — NOW</div>
+                <div class="cv-ctitle">BUT</div>
+                <div class="cv-crole">Bachelor · France</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-7')">↻</button>
+              </div>
+              <div class="cv-cback">
+                <div class="cv-clearn">Putting it all together — design thinking, infrastructure, building things that work as well as they look.</div>
+                <button class="cv-cflip" onclick="cvFlip('cv-card-7')">↺</button>
+              </div>
+            </div>
+          </div>
+        </foreignObject>
+
       </svg>
     </div>
     <p class="cv-quote">"The journey is the destination — every detour taught me something."</p>
@@ -1179,6 +1565,56 @@
       </div>
     </div>
   </div>
+  <!-- Dotted signal from end of "Certifications" heading → antenna at far right -->
+  <svg class="certs-signal-svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Dashed signal line -->
+    <line x1="440" y1="148" x2="832" y2="148" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 11"/>
+    <!-- Start junction dot -->
+    <circle cx="440" cy="148" r="4.5" fill="currentColor" opacity="0.7"/>
+    <!-- End junction dot (GPIO entry) -->
+    <circle cx="832" cy="148" r="3" fill="currentColor" opacity="0.6"/>
+    <!-- ESP32 with WiFi module (WROOM-32) — floats like hero decorations -->
+    <g class="esp32-board">
+      <!-- WiFi module -->
+      <rect x="852" y="68" width="56" height="30" rx="2" stroke="currentColor" stroke-width="2"/>
+      <!-- Antenna wire stub from module -->
+      <line x1="908" y1="76" x2="926" y2="76" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <line x1="926" y1="73" x2="926" y2="79" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <!-- PCB body -->
+      <rect x="844" y="94" width="72" height="116" rx="3" stroke="currentColor" stroke-width="2.5"/>
+      <!-- ESP32 chip on PCB -->
+      <rect x="860" y="122" width="40" height="40" rx="2" stroke="currentColor" stroke-width="2"/>
+      <rect x="866" y="128" width="28" height="28" rx="1" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+      <!-- GPIO pins left -->
+      <line x1="844" y1="108" x2="832" y2="108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="844" y1="118" x2="832" y2="118" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="844" y1="128" x2="832" y2="128" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="844" y1="138" x2="832" y2="138" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="844" y1="148" x2="832" y2="148" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="844" y1="158" x2="832" y2="158" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="844" y1="168" x2="832" y2="168" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="844" y1="178" x2="832" y2="178" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="844" y1="188" x2="832" y2="188" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- GPIO pins right -->
+      <line x1="916" y1="108" x2="928" y2="108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="916" y1="118" x2="928" y2="118" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="916" y1="128" x2="928" y2="128" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="916" y1="138" x2="928" y2="138" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="916" y1="148" x2="928" y2="148" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="916" y1="158" x2="928" y2="158" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="916" y1="168" x2="928" y2="168" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="916" y1="178" x2="928" y2="178" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="916" y1="188" x2="928" y2="188" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- USB micro connector at bottom -->
+      <rect x="871" y="208" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+      <!-- Status LEDs -->
+      <circle cx="856" cy="102" r="3" fill="currentColor">
+        <animate attributeName="opacity" values="1;0.15;1" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="866" cy="102" r="3" fill="currentColor" opacity="0.35"/>
+    </g>
+  </svg>
+
   <span class="page-number">03 / 05</span>
 </section>
 
@@ -1225,6 +1661,147 @@
 
 <!-- PAGE 5: THANK YOU -->
 <section class="page" id="thanks">
+
+  <!--
+    Proper IoT mesh: 8 outer nodes connected by ring + diagonal spokes into the
+    central rectangle that frames the text. Packets travel the ring and the spokes.
+  -->
+  <svg class="iot-anim" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <path id="pe-top"    d="M 108 58  L 300 58  L 492 58"/>
+      <path id="pe-right"  d="M 542 108 L 542 220 L 542 332"/>
+      <path id="pe-bottom" d="M 492 382 L 300 382 L 108 382"/>
+      <path id="pe-left"   d="M 58  332 L 58  220 L 58  108"/>
+      <path id="pe-top-r"  d="M 300 58  L 492 58"/>
+      <path id="pe-bot-l"  d="M 300 382 L 108 382"/>
+    </defs>
+
+    <!-- Ring edge dashed lines: top, right, bottom, left -->
+    <line x1="108" y1="58"  x2="492" y2="58"  stroke="#5a142b" stroke-width="1.5" stroke-dasharray="5 9" opacity="0.28"/>
+    <line x1="542" y1="108" x2="542" y2="332" stroke="#5a142b" stroke-width="1.5" stroke-dasharray="5 9" opacity="0.28"/>
+    <line x1="492" y1="382" x2="108" y2="382" stroke="#5a142b" stroke-width="1.5" stroke-dasharray="5 9" opacity="0.28"/>
+    <line x1="58"  y1="332" x2="58"  y2="108" stroke="#5a142b" stroke-width="1.5" stroke-dasharray="5 9" opacity="0.28"/>
+
+    <!-- Junction dots at midpoints -->
+    <circle cx="300" cy="58"  r="3.5" fill="#5a142b" opacity="0.38"/>
+    <circle cx="542" cy="220" r="3.5" fill="#5a142b" opacity="0.38"/>
+    <circle cx="300" cy="382" r="3.5" fill="#5a142b" opacity="0.38"/>
+    <circle cx="58"  cy="220" r="3.5" fill="#5a142b" opacity="0.38"/>
+
+    <!-- Branch stubs outward from midpoints to devices -->
+    <line x1="300" y1="58"  x2="300" y2="33"  stroke="#5a142b" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.2"/>
+    <line x1="542" y1="220" x2="567" y2="220" stroke="#5a142b" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.2"/>
+    <line x1="300" y1="382" x2="300" y2="407" stroke="#5a142b" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.2"/>
+    <line x1="58"  y1="220" x2="33"  y2="220" stroke="#5a142b" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.2"/>
+
+    <!-- Central rectangle (frames the thank you text) -->
+    <rect x="166" y="106" width="268" height="228" stroke="#5a142b" stroke-width="2" opacity="0.38"/>
+    <circle cx="166" cy="106" r="4" fill="#5a142b" opacity="0.42"/>
+    <circle cx="434" cy="106" r="4" fill="#5a142b" opacity="0.42"/>
+    <circle cx="434" cy="334" r="4" fill="#5a142b" opacity="0.42"/>
+    <circle cx="166" cy="334" r="4" fill="#5a142b" opacity="0.42"/>
+
+    <!-- TOP-LEFT: Lightbulb -->
+    <g class="iot-bob-1">
+      <path d="M 56 72 A 12 12 0 0 1 80 72" stroke="#5a142b" stroke-width="2"/>
+      <line x1="56" y1="72" x2="58" y2="82" stroke="#5a142b" stroke-width="2"/>
+      <line x1="80" y1="72" x2="78" y2="82" stroke="#5a142b" stroke-width="2"/>
+      <line x1="58" y1="82" x2="78" y2="82" stroke="#5a142b" stroke-width="2"/>
+      <line x1="60" y1="87" x2="76" y2="87" stroke="#5a142b" stroke-width="2"/>
+      <circle class="iot-bulb-glow" cx="68" cy="66" r="13" fill="#5a142b" opacity="0.1"/>
+    </g>
+
+    <!-- TOP-RIGHT: Thermometer -->
+    <g class="iot-bob-2">
+      <rect x="524" y="42" width="11" height="38" rx="5.5" stroke="#5a142b" stroke-width="2"/>
+      <rect class="iot-mercury" x="525.5" y="52" width="8" height="26" rx="4" fill="#5a142b"/>
+      <circle cx="529" cy="84" r="9"  stroke="#5a142b" stroke-width="2"/>
+      <circle cx="529" cy="84" r="5"  fill="#5a142b"/>
+      <line x1="535" y1="50" x2="539" y2="50" stroke="#5a142b" stroke-width="1.5"/>
+      <line x1="535" y1="58" x2="539" y2="58" stroke="#5a142b" stroke-width="1.5"/>
+      <line x1="535" y1="66" x2="539" y2="66" stroke="#5a142b" stroke-width="1.5"/>
+      <line x1="535" y1="74" x2="539" y2="74" stroke="#5a142b" stroke-width="1.5"/>
+    </g>
+
+    <!-- BOTTOM-RIGHT: Security camera -->
+    <g class="iot-bob-3">
+      <line x1="526" y1="368" x2="526" y2="356" stroke="#5a142b" stroke-width="2" stroke-linecap="round"/>
+      <line x1="514" y1="356" x2="540" y2="356" stroke="#5a142b" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="508" y="368" width="38" height="24" rx="5" stroke="#5a142b" stroke-width="2"/>
+      <circle cx="522" cy="380" r="7"   stroke="#5a142b" stroke-width="2"/>
+      <circle class="iot-cam-iris" cx="522" cy="380" r="3.5" fill="#5a142b"/>
+      <circle class="iot-cam-led"  cx="540" cy="372" r="2.5" fill="#5a142b"/>
+    </g>
+
+    <!-- BOTTOM-LEFT: Smart plug -->
+    <g class="iot-bob-4">
+      <rect x="54"  y="368" width="28" height="20" rx="4" stroke="#5a142b" stroke-width="2"/>
+      <rect x="61"  y="357" width="4"  height="11" rx="2" fill="#5a142b"/>
+      <rect x="71"  y="357" width="4"  height="11" rx="2" fill="#5a142b"/>
+      <circle class="iot-plug-led" cx="68" cy="378" r="3" fill="#5a142b"/>
+    </g>
+
+    <!-- TOP MID: WiFi Access Point -->
+    <g class="iot-bob-5" transform="translate(300, 40)">
+      <rect x="-17" y="1" width="34" height="13" rx="3" stroke="#5a142b" stroke-width="1.5"/>
+      <line x1="0"  y1="-3"  x2="0"  y2="1"  stroke="#5a142b" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M -5 -6 A 6 6 0 0 1 5 -6"    stroke="#5a142b" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M -10 -12 A 12 12 0 0 1 10 -12" stroke="#5a142b" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="-10" cy="7.5" r="2"   fill="#5a142b"/>
+      <circle cx="-4"  cy="7.5" r="2"   fill="#5a142b" opacity="0.45"/>
+      <circle cx="2"   cy="7.5" r="2"   fill="#5a142b" opacity="0.8"/>
+    </g>
+
+    <!-- RIGHT MID: IoT Gateway Hub -->
+    <g class="iot-bob-6" transform="translate(556, 220)">
+      <rect x="0" y="-17" width="26" height="34" rx="3" stroke="#5a142b" stroke-width="1.5"/>
+      <circle cx="13" cy="-8" r="4.5" stroke="#5a142b" stroke-width="1.5"/>
+      <circle cx="13" cy="-8" r="1.8" fill="#5a142b"/>
+      <line x1="4"  y1="4"  x2="22" y2="4"  stroke="#5a142b" stroke-width="1" opacity="0.55"/>
+      <line x1="4"  y1="9"  x2="22" y2="9"  stroke="#5a142b" stroke-width="1" opacity="0.55"/>
+      <line x1="4"  y1="14" x2="22" y2="14" stroke="#5a142b" stroke-width="1" opacity="0.55"/>
+    </g>
+
+    <!-- BOTTOM MID: Environment/Motion Sensor -->
+    <g class="iot-bob-7" transform="translate(300, 400)">
+      <path d="M -13 0 A 13 10 0 0 1 13 0" stroke="#5a142b" stroke-width="1.5"/>
+      <line x1="-13" y1="0" x2="13"  y2="0" stroke="#5a142b" stroke-width="1.5"/>
+      <circle cx="0"  cy="-3" r="3.5" fill="#5a142b"/>
+      <line x1="-5"  y1="5"  x2="5"  y2="5"  stroke="#5a142b" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="-2"  y1="10" x2="2"  y2="10" stroke="#5a142b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- LEFT MID: Signal Repeater -->
+    <g class="iot-bob-8" transform="translate(42, 220)">
+      <rect x="-20" y="-14" width="24" height="28" rx="3" stroke="#5a142b" stroke-width="1.5"/>
+      <line x1="-8"  y1="-20" x2="-8"  y2="-14" stroke="#5a142b" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M -15 -26 A 9 9 0 0 1 -1 -26" stroke="#5a142b" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="-14" cy="-4" r="2"  fill="#5a142b" opacity="0.5"/>
+      <circle cx="-14" cy="5"  r="2"  fill="#5a142b"/>
+      <line x1="-10" y1="-4" x2="-4" y2="-4" stroke="#5a142b" stroke-width="1" opacity="0.5"/>
+      <line x1="-10" y1="5"  x2="-4" y2="5"  stroke="#5a142b" stroke-width="1"/>
+    </g>
+
+    <!-- 4 main ring packets + 2 secondary half-edge packets -->
+    <circle r="4.5" fill="#5a142b" opacity="0.85">
+      <animateMotion dur="4s"   repeatCount="indefinite" begin="0s">  <mpath href="#pe-top"/></animateMotion>
+    </circle>
+    <circle r="4.5" fill="#5a142b" opacity="0.85">
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.4s"><mpath href="#pe-right"/></animateMotion>
+    </circle>
+    <circle r="4.5" fill="#5a142b" opacity="0.85">
+      <animateMotion dur="4s"   repeatCount="indefinite" begin="2s">  <mpath href="#pe-bottom"/></animateMotion>
+    </circle>
+    <circle r="4.5" fill="#5a142b" opacity="0.85">
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#pe-left"/></animateMotion>
+    </circle>
+    <circle r="3" fill="#5a142b" opacity="0.5">
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="1.3s"><mpath href="#pe-top-r"/></animateMotion>
+    </circle>
+    <circle r="3" fill="#5a142b" opacity="0.5">
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="3.1s"><mpath href="#pe-bot-l"/></animateMotion>
+    </circle>
+  </svg>
 
   <div class="thanks-wrapper">
     <h2>Thank you<br>for visiting</h2>
@@ -1317,6 +1894,8 @@
     }
   ];
 
+  function cvFlip(id) { document.getElementById(id).classList.toggle('flipped'); }
+
   // Modal controls
   function openContact(e) {
     if (e) e.preventDefault();
@@ -1393,6 +1972,18 @@
     });
   }, { threshold: 0.5 });
   sections.forEach(s => observer.observe(s));
+
+  // Set initial nav dot color for hero on load
+  document.getElementById('navDots').style.color = 'var(--pink-text)';
+
+  // CV card z-order: bring hovered card to front so it paints over siblings
+  document.querySelectorAll('.cv-fo-card').forEach(card => {
+    const fo = card.closest('foreignObject');
+    if (!fo) return;
+    card.addEventListener('mouseenter', () => {
+      fo.parentNode.appendChild(fo);
+    });
+  });
 </script>
 
 </body>
